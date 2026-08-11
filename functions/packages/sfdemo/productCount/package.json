@@ -1,0 +1,8 @@
+{
+  "name": "productCount",
+  "private": true,
+  "main": "productCount.js",
+  "dependencies": {
+    "@heroku/applink": "^1.1.1"
+  }
+}

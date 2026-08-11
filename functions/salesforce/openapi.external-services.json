@@ -1,0 +1,174 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DigitalOcean Functions Playground",
+    "version": "1.0.0",
+    "description": "DigitalOcean Functions for Salesforce External Services (hello + productCount + accountCount)."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/hello": {
+      "get": {
+        "operationId": "hello",
+        "summary": "Hello from DigitalOcean",
+        "description": "Returns a greeting from a DigitalOcean Function.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "Name to greet",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Greeting response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelloResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "helloPost",
+        "summary": "Hello from DigitalOcean (POST)",
+        "description": "Same greeting as GET, accepting name in a JSON body.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelloRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Greeting response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelloResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/productCount": {
+      "get": {
+        "operationId": "productCount",
+        "summary": "Count Product2 records via Salesforce SOQL",
+        "description": "DigitalOcean Function authenticates with JWT Bearer (External Client App) and runs SELECT COUNT() FROM Product2 via @heroku/applink.",
+        "responses": {
+          "200": {
+            "description": "Product2 count",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductCountResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/accountCount": {
+      "get": {
+        "operationId": "accountCount",
+        "summary": "Count Account records via Salesforce SOQL",
+        "description": "DigitalOcean Function authenticates with JWT Bearer (External Client App) and runs SELECT COUNT() FROM Account via fetch REST (no AppLink).",
+        "responses": {
+          "200": {
+            "description": "Account count",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountCountResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HelloRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name to greet"
+          }
+        }
+      },
+      "HelloResponse": {
+        "type": "object",
+        "required": ["message", "name", "source"],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "ProductCountResponse": {
+        "type": "object",
+        "required": ["objectName", "count", "source"],
+        "properties": {
+          "objectName": {
+            "type": "string",
+            "description": "Salesforce object API name",
+            "example": "Product2"
+          },
+          "count": {
+            "type": "integer",
+            "example": 4
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountCountResponse": {
+        "type": "object",
+        "required": ["objectName", "count", "source"],
+        "properties": {
+          "objectName": {
+            "type": "string",
+            "description": "Salesforce object API name",
+            "example": "Account"
+          },
+          "count": {
+            "type": "integer",
+            "example": 12
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "sobject": "Product2",
+    "saveRefs": true,
+    "resolveRefs": false,
+    "files": ["Product2s.json"]
+  },
+  {
+    "sobject": "Customer_Feedback__c",
+    "saveRefs": false,
+    "resolveRefs": true,
+    "files": ["Customer_Feedback__cs.json"]
+  }
+]

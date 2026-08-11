@@ -1,0 +1,17 @@
+{
+  "orgName": "sf-do-sample",
+  "edition": "Developer",
+  "features": ["EnableSetPasswordInApi", "ExternalClientApps"],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "mobileSettings": {
+      "enableS1EncryptedStoragePref2": false
+    },
+    "externalClientAppSettings": {
+      "enableClientSecretInRestApiAccess": true,
+      "enablePackageEcaOauthFromDevOrg": true
+    }
+  }
+}

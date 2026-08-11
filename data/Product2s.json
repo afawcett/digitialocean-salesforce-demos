@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Product2", "referenceId": "ProdSensor" },
+      "Name": "AetherSense Pro Industrial Sensor",
+      "ProductCode": "AES-PRO-100",
+      "IsActive": true,
+      "External_Id__c": "prod-aes-pro-100",
+      "Description": "Rugged temperature and humidity sensor for warehouse and cold-chain environments."
+    },
+    {
+      "attributes": { "type": "Product2", "referenceId": "ProdScanner" },
+      "Name": "DockScan X2 Barcode Scanner",
+      "ProductCode": "DSX2-200",
+      "IsActive": true,
+      "External_Id__c": "prod-dsx2-200",
+      "Description": "Handheld barcode scanner with USB-C dock for high-throughput picking stations."
+    },
+    {
+      "attributes": { "type": "Product2", "referenceId": "ProdPack" },
+      "Name": "ColdChain SoftPack Kit",
+      "ProductCode": "CCS-KIT-40",
+      "IsActive": true,
+      "External_Id__c": "prod-ccs-kit-40",
+      "Description": "Reusable insulated soft pack with phase-change inserts for last-mile cold delivery."
+    },
+    {
+      "attributes": { "type": "Product2", "referenceId": "ProdShelf" },
+      "Name": "FlexBay Modular Shelf Unit",
+      "ProductCode": "FB-SHELF-12",
+      "IsActive": true,
+      "External_Id__c": "prod-fb-shelf-12",
+      "Description": "Boltless modular shelving for mixed SKU warehouse bays."
+    }
+  ]
+}

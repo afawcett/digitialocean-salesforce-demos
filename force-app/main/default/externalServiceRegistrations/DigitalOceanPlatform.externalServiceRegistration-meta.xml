@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Reduced from DigitalOcean-public.v2 — GenAI Knowledge Base control-plane ops used by the Salesforce Document Q&amp;A demo.</description>
+    <label>DigitalOceanPlatform</label>
+    <namedCredential>DigitalOcean_API</namedCredential>
+    <operations>
+        <active>true</active>
+        <name>listKnowledgeBases</name>
+    </operations>
+    <operations>
+        <active>true</active>
+        <name>createKnowledgeBase</name>
+    </operations>
+    <operations>
+        <active>true</active>
+        <name>createFileUploadPresignedUrls</name>
+    </operations>
+    <operations>
+        <active>true</active>
+        <name>listKnowledgeBaseDataSources</name>
+    </operations>
+    <operations>
+        <active>true</active>
+        <name>getKnowledgeBase</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{"openapi":"3.0.3","info":{"title":"DigitalOcean Platform API (Knowledge Bases subset)","version":"1.0.0","description":"Reduced from DigitalOcean-public.v2 — GenAI Knowledge Base control-plane ops used by the Salesforce Document Q&amp;A demo.\n\nSource: DigitalOcean-public.v2 (https://api-engineering.nyc3.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml)"},"servers":[{"url":"/"}],"paths":{"/v2/gen-ai/knowledge_bases":{"get":{"description":"To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.","operationId":"listKnowledgeBases","parameters":[{"description":"Page number.","in":"query","name":"page","schema":{"type":"integer"}},{"description":"Items per page.","in":"query","name":"per_page","schema":{"type":"integer"}}],"responses":{"200":{"description":"A successful response.","content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON response (simplified for Salesforce External Services)."}}}},"401":{"description":"Error"},"404":{"description":"Error"},"429":{"description":"Error"},"500":{"description":"Error"},"default":{"description":"Error"}},"summary":"List Knowledge Bases","x-digitalocean-operationId":"genai_list_knowledge_bases"},"post":{"description":"To create a knowledge base, send a POST request to `/v2/gen-ai/knowledge_bases`.","operationId":"createKnowledgeBase","requestBody":{"content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON request body (simplified for Salesforce External Services)."}}}},"responses":{"200":{"description":"A successful response.","content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON response (simplified for Salesforce External Services)."}}}},"401":{"description":"Error"},"404":{"description":"Error"},"429":{"description":"Error"},"500":{"description":"Error"},"default":{"description":"Error"}},"summary":"Create a Knowledge Base","x-digitalocean-operationId":"genai_create_knowledge_base"}},"/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls":{"post":{"description":"To create presigned URLs for knowledge base data source file upload, send a POST request to `/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls`.","operationId":"createFileUploadPresignedUrls","requestBody":{"content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON request body (simplified for Salesforce External Services)."}}}},"responses":{"200":{"description":"A successful response.","content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON response (simplified for Salesforce External Services)."}}}},"401":{"description":"Error"},"404":{"description":"Error"},"429":{"description":"Error"},"500":{"description":"Error"},"default":{"description":"Error"}},"summary":"Create Presigned URLs for Data Source File Upload","x-digitalocean-operationId":"genai_create_data_source_file_upload_presigned_urls"}},"/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources":{"get":{"description":"To list all data sources for a knowledge base, send a GET request to `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.","operationId":"listKnowledgeBaseDataSources","parameters":[{"description":"Knowledge base id","in":"path","name":"knowledge_base_uuid","required":true,"schema":{"type":"string"}},{"description":"Page number.","in":"query","name":"page","schema":{"type":"integer"}},{"description":"Items per page.","in":"query","name":"per_page","schema":{"type":"integer"}}],"responses":{"200":{"description":"A successful response.","content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON response (simplified for Salesforce External Services)."}}}},"401":{"description":"Error"},"404":{"description":"Error"},"429":{"description":"Error"},"500":{"description":"Error"},"default":{"description":"Error"}},"summary":"List Data Sources for a Knowledge Base","x-digitalocean-operationId":"genai_list_knowledge_base_data_sources"}},"/v2/gen-ai/knowledge_bases/{uuid}":{"get":{"description":"To retrive information about an existing knowledge base, send a GET request to `/v2/gen-ai/knowledge_bases/{uuid}`.","operationId":"getKnowledgeBase","parameters":[{"description":"Knowledge base id","in":"path","name":"uuid","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"A successful response.","content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON response (simplified for Salesforce External Services)."}}}},"401":{"description":"Error"},"404":{"description":"Error"},"429":{"description":"Error"},"500":{"description":"Error"},"default":{"description":"Error"}},"summary":"Retrieve Information About an Existing Knowledge Base","x-digitalocean-operationId":"genai_get_knowledge_base"}}}}</schema>
+    <schemaType>OpenApi</schemaType>
+    <schemaUploadFileExtension>json</schemaUploadFileExtension>
+    <schemaUploadFileName>digitaloceanplatform</schemaUploadFileName>
+    <status>Complete</status>
+</ExternalServiceRegistration>

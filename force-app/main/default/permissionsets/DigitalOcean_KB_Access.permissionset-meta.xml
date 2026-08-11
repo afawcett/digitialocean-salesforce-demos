@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Apex access for DigitalOcean Knowledge Base callouts (Platform API, KB retrieve, Inference), External Credential principals, and the KB File Chat app.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>DigitalOcean KB Access</label>
+    <applicationVisibilities>
+        <application>DigitalOcean_Knowledge_Base</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses>
+        <apexClass>DigitalOceanKnowledgeBaseService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>DigitalOceanKbFileChatController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>DigitalOcean_Platform-DigitalOceanPlatform</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>DigitalOcean_Inference-DigitalOceanInference</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <tabSettings>
+        <tab>Do_KB_File_Chat</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

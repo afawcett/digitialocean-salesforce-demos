@@ -1,0 +1,170 @@
+<template>
+  <lightning-card title="Ask your documents" icon-name="utility:knowledge_base">
+    <div slot="actions">
+      <lightning-button
+        label="Refresh"
+        title="Reload documents from the server"
+        onclick={handleManualRefresh}
+        disabled={loading}
+      ></lightning-button>
+    </div>
+
+    <div class="slds-p-horizontal_medium slds-p-bottom_medium layout">
+      <template if:true={loading}>
+        <div class="loading-block">
+          <lightning-spinner alternative-text="Loading documents" size="small"></lightning-spinner>
+          <p>Loading your documents…</p>
+        </div>
+      </template>
+
+      <template if:true={loadError}>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+          <h2>{loadError}</h2>
+        </div>
+        <lightning-button class="slds-m-top_small" label="Try again" onclick={handleManualRefresh}></lightning-button>
+      </template>
+
+      <template if:false={loading}>
+        <template if:false={loadError}>
+          <!-- Section 1: Chat over ready documents -->
+          <section class="panel panel-chat">
+            <header class="panel-header">
+              <h2 class="panel-title">Ask questions</h2>
+              <p class="panel-sub">
+                Choose a ready document, then ask questions grounded in that file.
+              </p>
+            </header>
+
+            <template if:false={hasReadyDocuments}>
+              <div class="empty-ready">
+                <p>
+                  No documents are ready yet.
+                  <template if:true={hasPendingDocuments}>
+                    Documents below are still being prepared.
+                  </template>
+                  <template if:false={hasPendingDocuments}>
+                    Upload a document in the section below to get started.
+                  </template>
+                </p>
+              </div>
+            </template>
+
+            <template if:true={hasReadyDocuments}>
+              <ul class="doc-list">
+                <template for:each={readyDocuments} for:item="doc">
+                  <li key={doc.id} class={doc.rowClass}>
+                    <div class="doc-main">
+                      <div class="doc-title">{doc.title}</div>
+                      <div class="doc-meta">
+                        <span class="badge badge-ready">{doc.statusLabel}</span>
+                        <span class="when">Uploaded {doc.createdAtLabel}</span>
+                      </div>
+                    </div>
+                    <lightning-button
+                      data-id={doc.id}
+                      variant={doc.buttonVariant}
+                      label={doc.buttonLabel}
+                      onclick={handleSelectDocument}
+                    ></lightning-button>
+                  </li>
+                </template>
+              </ul>
+
+              <div class="chat-wrap">
+                <p class="chat-context">
+                  Asking about: <strong>{selectedDocumentLabel}</strong>
+                </p>
+                <div class="chat-log">
+                  <template for:each={messages} for:item="msg">
+                    <div key={msg.id} class={msg.cssClass}>
+                      <div class="bubble-role">{msg.role}</div>
+                      <div class="bubble-text">{msg.text}</div>
+                    </div>
+                  </template>
+                  <template if:false={hasMessages}>
+                    <p class="chat-empty">Ask anything about the selected document.</p>
+                  </template>
+                </div>
+                <lightning-textarea
+                  label="Your question"
+                  value={question}
+                  onchange={handleQuestionChange}
+                  disabled={asking}
+                  placeholder="What would you like to know?"
+                ></lightning-textarea>
+                <p class="chat-hint">
+                  Answers use extracted text from the document; figures and schematics may be incomplete.
+                </p>
+                <div class="slds-m-top_small">
+                  <lightning-button
+                    variant="brand"
+                    label="Ask"
+                    onclick={handleAsk}
+                    disabled={askDisabled}
+                  ></lightning-button>
+                </div>
+              </div>
+            </template>
+          </section>
+
+          <!-- Section 2: Add documents + in-progress status -->
+          <section class="panel panel-upload">
+            <header class="panel-header">
+              <h2 class="panel-title">Add a document</h2>
+              <p class="panel-sub">
+                Upload another file. We’ll prepare it, then it will appear above for questions.
+              </p>
+            </header>
+
+            <lightning-file-upload
+              label="Choose a document"
+              name="kbFile"
+              accept={acceptedFormats}
+              onuploadfinished={handleUploadFinished}
+              disabled={uploading}
+            >
+            </lightning-file-upload>
+
+            <template if:true={showUploadProgress}>
+              <div class="progress-panel slds-m-top_medium" role="status" aria-live="polite">
+                <h3 class="progress-title">{uploadTitle}</h3>
+                <p class="progress-message">{uploadMessage}</p>
+                <template if:true={uploadFileName}>
+                  <p class="progress-file">{uploadFileName}</p>
+                </template>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill" style={uploadProgressStyle}></div>
+                </div>
+                <div class="bar-meta">
+                  <span>{uploadPercent}%</span>
+                </div>
+              </div>
+            </template>
+
+            <template if:true={hasPendingDocuments}>
+              <div class="pending-block">
+                <h3 class="pending-title">Preparing</h3>
+                <ul class="doc-list">
+                  <template for:each={pendingDocuments} for:item="doc">
+                    <li key={doc.id} class={doc.cssClass}>
+                      <div class="doc-main">
+                        <div class="doc-title">{doc.title}</div>
+                        <div class="doc-meta">
+                          <span class="badge badge-preparing">{doc.statusLabel}</span>
+                          <span class="when">Uploaded {doc.createdAtLabel}</span>
+                        </div>
+                        <div class="mini-track" aria-hidden="true">
+                          <div class="mini-fill" style={doc.progressStyle}></div>
+                        </div>
+                      </div>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </template>
+          </section>
+        </template>
+      </template>
+    </div>
+  </lightning-card>
+</template>

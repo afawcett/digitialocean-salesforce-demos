@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>andy@andyinthecloud.com</contactEmail>
+    <description>Local External Client App for DigitalOcean Functions JWT Bearer access to Salesforce APIs.</description>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>DigitalOcean Functions</label>
+</ExternalClientApplication>

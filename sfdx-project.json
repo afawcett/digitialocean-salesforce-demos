@@ -1,0 +1,41 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "sf-do-managed-ai-sample",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "67.0",
+  "replacements": [
+    {
+      "filename": "force-app/main/default/customMetadata/DigitalOcean_Config.Default.md-meta.xml",
+      "stringToReplace": "REPLACE_ME_DIGITALOCEAN_PROJECT_ID",
+      "replaceWithEnv": "DIGITALOCEAN_PROJECT_ID"
+    },
+    {
+      "filename": "force-app/main/default/remoteSiteSettings/DO_Batch_Input_Spaces.remoteSite-meta.xml",
+      "stringToReplace": "https://replace-me-do-batch-input.example.com",
+      "replaceWithEnv": "DIGITALOCEAN_BATCH_INPUT_SPACES_URL",
+      "replaceWhenEnv": [
+        {
+          "env": "DIGITALOCEAN_BATCH_SPACES_CONFIGURED",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "filename": "force-app/main/default/remoteSiteSettings/DO_Batch_Output_Spaces.remoteSite-meta.xml",
+      "stringToReplace": "https://replace-me-do-batch-output.example.com",
+      "replaceWithEnv": "DIGITALOCEAN_BATCH_OUTPUT_SPACES_URL",
+      "replaceWhenEnv": [
+        {
+          "env": "DIGITALOCEAN_BATCH_SPACES_CONFIGURED",
+          "value": "true"
+        }
+      ]
+    }
+  ]
+}

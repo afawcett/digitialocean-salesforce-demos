@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Not in DigitalOcean-public.v2 (kbaas host). Hand-maintained overlay for POST /v1/{knowledge_base_uuid}/retrieve.</description>
+    <label>DigitalOceanKBRetrieve</label>
+    <namedCredential>DigitalOcean_KB</namedCredential>
+    <operations>
+        <active>true</active>
+        <name>retrieveChunks</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{"openapi":"3.0.3","info":{"title":"DigitalOcean Knowledge Base Retrieve","version":"1.0.0","description":"Overlay for the kbaas retrieve API (https://kbaas.do-ai.run). Not present in DigitalOcean-public.v2.yaml."},"servers":[{"url":"/"}],"paths":{"/v1/{knowledge_base_uuid}/retrieve":{"post":{"operationId":"retrieveChunks","summary":"Retrieve relevant chunks from a knowledge base","parameters":[{"name":"knowledge_base_uuid","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["query"],"properties":{"query":{"type":"string"},"num_results":{"type":"integer"},"alpha":{"type":"number"}}}}}},"responses":{"200":{"description":"Retrieve results","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}}}}}</schema>
+    <schemaType>OpenApi</schemaType>
+    <schemaUploadFileExtension>json</schemaUploadFileExtension>
+    <schemaUploadFileName>digitaloceankbretrieve</schemaUploadFileName>
+    <status>Complete</status>
+</ExternalServiceRegistration>

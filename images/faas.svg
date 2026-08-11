@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="980" viewBox="0 0 1680 980">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1f3b68" flood-opacity="0.14"/>
+  </filter>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="100%" stop-color="#f6f9ff"/>
+  </linearGradient>
+  <linearGradient id="doPill" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#0096ff"/>
+    <stop offset="100%" stop-color="#1f66d1"/>
+  </linearGradient>
+  <linearGradient id="sfPill" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1f66d1"/>
+    <stop offset="100%" stop-color="#2f7cf6"/>
+  </linearGradient>
+  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#2f73e0"/>
+  </marker>
+  <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#159fd4"/>
+  </marker>
+  <style>
+    .zoneTitle{font:700 26px Arial,Helvetica,sans-serif;fill:#fff}
+    .cardTitle{font:700 24px Arial,Helvetica,sans-serif;fill:#0e1f43}
+    .cardBody{font:400 20px Arial,Helvetica,sans-serif;fill:#26395c}
+    .label{font:700 18px Arial,Helvetica,sans-serif;fill:#315a9e}
+    .labelCyan{font:700 18px Arial,Helvetica,sans-serif;fill:#1188b8}
+    .connector{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+
+<rect width="1680" height="980" fill="url(#bg)"/>
+
+<!-- Content designed for 1600×920; centered on 1680×980 canvas -->
+<g transform="translate(40, 30)">
+
+<!-- DigitalOcean -->
+<rect x="36" y="95" width="700" height="730" rx="30" fill="none" stroke="#4ea8ff" stroke-width="2" stroke-dasharray="9 8"/>
+<g filter="url(#shadow)"><rect x="185" y="116" width="400" height="54" rx="27" fill="url(#doPill)"/></g>
+<text x="385" y="151" text-anchor="middle" class="zoneTitle">DigitalOcean Functions</text>
+
+<!-- Function code (widened so title clears the outbound arrows) -->
+<g filter="url(#shadow)"><path d="M98,230 H382 A18,18 0 0 1 400,248 V410 H80 V248 A18,18 0 0 1 98,230 Z" fill="#fff" stroke="#9ccfff"/></g>
+<line x1="80" y1="407" x2="400" y2="407" stroke="#159fd4" stroke-width="4"/>
+<circle cx="145" cy="300" r="46" fill="#159fd4"/>
+<path d="M125 285 L113 300 L125 315 M165 285 L177 300 L165 315 M155 278 L136 322" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="292" class="cardTitle">Function code</text>
+<text x="210" y="326" class="cardBody">+ @openapi JSDoc</text>
+
+<!-- OpenAPI 3 spec -->
+<g filter="url(#shadow)"><path d="M473,225 H677 A18,18 0 0 1 695,243 V375 H455 V243 A18,18 0 0 1 473,225 Z" fill="#fff" stroke="#b4d9ff"/></g>
+<line x1="455" y1="372" x2="695" y2="372" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="510" cy="298" r="40" fill="#2f73e0"/>
+<rect x="490" y="272" width="40" height="52" rx="4" fill="none" stroke="#fff" stroke-width="4"/>
+<line x1="499" y1="286" x2="521" y2="286" stroke="#fff" stroke-width="4"/>
+<line x1="499" y1="298" x2="521" y2="298" stroke="#fff" stroke-width="4"/>
+<line x1="499" y1="310" x2="515" y2="310" stroke="#fff" stroke-width="4"/>
+<text x="565" y="294" class="cardTitle">OpenAPI 3</text>
+<text x="565" y="326" class="cardBody">spec</text>
+
+<!-- Secure web URL -->
+<g filter="url(#shadow)"><path d="M473,465 H677 A18,18 0 0 1 695,483 V615 H455 V483 A18,18 0 0 1 473,465 Z" fill="#fff" stroke="#b4d9ff"/></g>
+<line x1="455" y1="612" x2="695" y2="612" stroke="#159fd4" stroke-width="4"/>
+<circle cx="510" cy="538" r="40" fill="#159fd4"/>
+<path d="M490 548 C479 539 486 525 498 526 C503 513 520 515 525 527 C538 527 545 537 541 548 C538 556 530 560 522 560 H499 C493 560 490 556 490 548 Z" fill="none" stroke="#fff" stroke-width="4"/>
+<rect x="504" y="534" width="16" height="17" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M508 534 V528 Q512 519 517 528 V534" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="565" y="534" class="cardTitle">Secure web</text>
+<text x="565" y="566" class="cardBody">URL</text>
+
+<path d="M400 285 H430 Q445 285 445 300 H455" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<path d="M400 350 H425 Q445 350 445 520 H455" class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
+
+<!-- Salesforce -->
+<rect x="865" y="95" width="700" height="730" rx="30" fill="none" stroke="#4f82ff" stroke-width="2" stroke-dasharray="9 8"/>
+<g filter="url(#shadow)"><rect x="1030" y="116" width="370" height="54" rx="27" fill="url(#sfPill)"/></g>
+<text x="1215" y="151" text-anchor="middle" class="zoneTitle">Salesforce</text>
+
+<!-- Named Credential (widened so full title/subtitle fit) -->
+<g filter="url(#shadow)"><path d="M918,245 H1222 A18,18 0 0 1 1240,263 V410 H900 V263 A18,18 0 0 1 918,245 Z" fill="#fff" stroke="#aac7ff"/></g>
+<line x1="900" y1="407" x2="1240" y2="407" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="965" cy="310" r="46" fill="#2f73e0"/>
+<rect x="946" y="295" width="38" height="30" rx="4" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="965" cy="304" r="5" fill="#fff"/>
+<line x1="954" y1="316" x2="976" y2="316" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="1030" y="294" class="cardTitle">Named Credential</text>
+<text x="1030" y="329" class="cardBody">URL + secret header</text>
+
+<!-- External Service -->
+<g filter="url(#shadow)"><path d="M1293,245 H1507 A18,18 0 0 1 1525,263 V410 H1275 V263 A18,18 0 0 1 1293,245 Z" fill="#fff" stroke="#aac7ff"/></g>
+<line x1="1275" y1="407" x2="1525" y2="407" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="1330" cy="310" r="42" fill="#2f73e0"/>
+<circle cx="1330" cy="310" r="21" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1330 280 V290 M1330 330 V340 M1302 310 H1312 M1348 310 H1358 M1310 289 L1318 297 M1342 323 L1350 331 M1350 289 L1342 297 M1318 323 L1310 331" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<text x="1388" y="303" class="cardTitle">External</text>
+<text x="1388" y="335" class="cardBody">Service</text>
+
+<!-- Apex / Flow / Agentforce -->
+<g filter="url(#shadow)"><path d="M1085,535 H1409 A18,18 0 0 1 1427,553 V705 H1067 V553 A18,18 0 0 1 1085,535 Z" fill="#fff" stroke="#aac7ff"/></g>
+<line x1="1067" y1="702" x2="1427" y2="702" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="1134" cy="620" r="48" fill="#2f73e0"/>
+<path d="M1115 611 Q1134 594 1153 611 L1153 622 Q1153 637 1138 642 L1125 651 L1128 641 Q1115 638 1115 624 Z" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="1126" cy="620" r="3" fill="#fff"/><circle cx="1134" cy="620" r="3" fill="#fff"/><circle cx="1142" cy="620" r="3" fill="#fff"/>
+<text x="1208" y="605" class="cardTitle">Apex / Flow /</text>
+<text x="1208" y="637" class="cardTitle">Agentforce</text>
+
+<path d="M1240 327 H1275" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<path d="M1400 410 V470 Q1400 493 1377 493 H1260 Q1247 493 1247 515 V535" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+
+<!-- Cross-system -->
+<path d="M695 298 H790 Q825 298 825 255 Q825 215 875 215 H1400 Q1412 215 1412 245" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<rect x="742" y="186" width="180" height="38" rx="19" fill="#fff" stroke="#b8ccf5"/>
+<text x="832" y="211" text-anchor="middle" class="label">import / generate</text>
+
+<path d="M1067 620 H840 Q805 620 805 665 Q805 720 745 720 H610 Q565 720 565 615" class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
+<rect x="653" y="678" width="310" height="40" rx="20" fill="#fff" stroke="#b3ddec"/>
+<text x="808" y="704" text-anchor="middle" class="labelCyan">HTTPS + X-Require-Whisk-Auth</text>
+
+</g>
+</svg>

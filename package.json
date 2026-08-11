@@ -1,0 +1,16 @@
+{
+  "name": "sf-do-managed-ai-sample",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Salesforce + DigitalOcean managed AI sample (Functions, Knowledge Bases, Batch Inference)",
+  "scripts": {
+    "generate-openapi": "node scripts/generate-openapi.mjs",
+    "generate-external-service": "node scripts/generate-external-service.mjs",
+    "invoke": "bash scripts/invoke.sh",
+    "bootstrap:eca": "node scripts/bootstrap-eca-jwt.mjs"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0",
+    "swagger-jsdoc": "^6.2.8"
+  }
+}

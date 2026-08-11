@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Processed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True once this feedback row has been included in a batch inference job.</description>
+    <label>Processed</label>
+    <type>Checkbox</type>
+</CustomField>

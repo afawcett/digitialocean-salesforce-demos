@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>DO KB file-upload Spaces PUT (OpenAPI Example 13 binary). Body = ContentDocument Id.</description>
+    <label>DigitalOceanKBUpload</label>
+    <namedCredential>DigitalOcean_KB_Upload</namedCredential>
+    <operations>
+        <active>true</active>
+        <name>putObject</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{"openapi":"3.0.3","info":{"title":"DigitalOcean KB File Upload (Presigned Spaces PUT)","version":"1.0.0","description":"Example-13-style binary PUT for DigitalOcean Knowledge Base file-upload staging. Binary body is a Salesforce ContentDocument Id (External Services streams up to ~16MB)."},"servers":[{"url":"/"}],"paths":{"/{key}":{"put":{"operationId":"putObject","summary":"Upload a file to the DO KB staging Spaces object","description":"PUT binary file bytes to the object key from a DO presigned URL. Pass ContentDocument Id as the request body.","parameters":[{"name":"key","in":"path","required":true,"description":"Object key from DO presigned response","schema":{"type":"string"}},{"name":"Content-Type","in":"header","required":true,"description":"MIME type; must match what the presigned URL was signed for","schema":{"type":"string"}},{"name":"X-Amz-Algorithm","in":"query","required":true,"schema":{"type":"string"}},{"name":"X-Amz-Credential","in":"query","required":true,"schema":{"type":"string"}},{"name":"X-Amz-Date","in":"query","required":true,"schema":{"type":"string"}},{"name":"X-Amz-Expires","in":"query","required":true,"schema":{"type":"string"}},{"name":"X-Amz-SignedHeaders","in":"query","required":true,"schema":{"type":"string"}},{"name":"X-Amz-Signature","in":"query","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"},"description":"Binary content — supply Salesforce ContentDocument Id"}}},"responses":{"200":{"description":"Upload successful"},"204":{"description":"Upload successful (no content)"},"400":{"description":"Bad request"},"403":{"description":"Signature/auth failure"},"404":{"description":"Not found"},"500":{"description":"Server error"}}}}}}</schema>
+    <schemaType>OpenApi</schemaType>
+    <schemaUploadFileExtension>json</schemaUploadFileExtension>
+    <schemaUploadFileName>openapi.external-services</schemaUploadFileName>
+    <status>Complete</status>
+</ExternalServiceRegistration>

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.kb.json
+out/
+node_modules/
+.deployed
+*.pem
+functions/salesforce/jwt/server.key
+functions/salesforce/jwt/server.crt
+functions/packages/sfdemo/*/node_modules/
+.DS_Store
+.sf/
+.sfdx/

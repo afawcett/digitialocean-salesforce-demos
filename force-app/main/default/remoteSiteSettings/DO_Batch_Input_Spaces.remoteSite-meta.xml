@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
+    <disableProtocolSecurity>false</disableProtocolSecurity>
+    <isActive>true</isActive>
+    <url>https://replace-me-do-batch-input.example.com</url>
+    <description>Presigned PUT host for DigitalOcean Batch Inference JSONL uploads (account-specific). Set DIGITALOCEAN_BATCH_SPACES_CONFIGURED=true and DIGITALOCEAN_BATCH_INPUT_SPACES_URL at deploy (see sfdx-project.json replacements).</description>
+</RemoteSiteSetting>

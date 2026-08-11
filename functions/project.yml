@@ -1,0 +1,36 @@
+packages:
+  - name: sfdemo
+    functions:
+      - name: hello
+        runtime: nodejs:18
+        web: true
+        # Secure Web Function - callers send X-Require-Whisk-Auth
+        webSecure: ${DIGITALOCEAN_FUNCTIONS_WEB_SECRET}
+      - name: productCount
+        # AppLink (@heroku/applink) needs Node 22+; hello/accountCount stay on 18.
+        runtime: nodejs:22
+        web: true
+        webSecure: ${DIGITALOCEAN_FUNCTIONS_WEB_SECRET}
+        limits:
+          memory: 1024
+          timeout: 120000
+        environment:
+          SF_CLIENT_ID: ${SF_CLIENT_ID}
+          SF_LOGIN_URL: ${SF_LOGIN_URL}
+          SF_AUDIENCE: ${SF_AUDIENCE}
+          SF_PRIVATE_KEY: ${SF_PRIVATE_KEY}
+          SF_API_VERSION: ${SF_API_VERSION}
+      - name: accountCount
+        runtime: nodejs:18
+        web: true
+        webSecure: ${DIGITALOCEAN_FUNCTIONS_WEB_SECRET}
+        environment:
+          SF_CLIENT_ID: ${SF_CLIENT_ID}
+          SF_LOGIN_URL: ${SF_LOGIN_URL}
+          SF_AUDIENCE: ${SF_AUDIENCE}
+          SF_PRIVATE_KEY: ${SF_PRIVATE_KEY}
+          SF_API_VERSION: ${SF_API_VERSION}
+      - name: openapi
+        runtime: nodejs:18
+        web: true
+        webSecure: ${DIGITALOCEAN_FUNCTIONS_WEB_SECRET}

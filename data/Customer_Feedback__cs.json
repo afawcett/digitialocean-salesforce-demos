@@ -1,0 +1,114 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbSensor1" },
+      "External_Id__c": "fb-aes-001",
+      "Product__c": "@ProdSensor",
+      "Customer_Name__c": "Northwind Logistics",
+      "Channel__c": "Support",
+      "Rating__c": 2,
+      "Submitted_At__c": "2026-07-28T14:22:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Two of our AetherSense Pro units drifted +3C after three weeks in the freezer aisle. Calibration docs say they should hold ±0.5C. We need replacements and a clearer cold-start procedure for warehouse staff."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbSensor2" },
+      "External_Id__c": "fb-aes-002",
+      "Product__c": "@ProdSensor",
+      "Customer_Name__c": "Cascade Grocery DC",
+      "Channel__c": "Survey",
+      "Rating__c": 4,
+      "Submitted_At__c": "2026-07-30T09:10:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Sensors are solid overall and the dashboard integration is great. Mounting brackets bend if overtightened on mesh racks — please ship a reinforced bracket option or update the install torque guidance."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbSensor3" },
+      "External_Id__c": "fb-aes-003",
+      "Product__c": "@ProdSensor",
+      "Customer_Name__c": "BlueHarbor Foods",
+      "Channel__c": "Review",
+      "Rating__c": 5,
+      "Submitted_At__c": "2026-08-01T16:45:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Battery life exceeded the claimed 18 months in our ambient dry store. Would love a bulk firmware update path so we do not have to touch every unit individually."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbScanner1" },
+      "External_Id__c": "fb-dsx-001",
+      "Product__c": "@ProdScanner",
+      "Customer_Name__c": "ParcelPath Hub 4",
+      "Channel__c": "Support",
+      "Rating__c": 1,
+      "Submitted_At__c": "2026-07-29T11:05:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "DockScan X2 docks are overheating after ~4 hours of continuous charging. Two docks shut down mid-shift and scanners would not wake until cooled. This is blocking our evening outbound wave."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbScanner2" },
+      "External_Id__c": "fb-dsx-002",
+      "Product__c": "@ProdScanner",
+      "Customer_Name__c": "MetroFulfill East",
+      "Channel__c": "Email",
+      "Rating__c": 3,
+      "Submitted_At__c": "2026-08-02T08:30:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Scan accuracy on glossy vinyl labels is inconsistent below 30cm. Firmware 2.4 helped a bit. Can product team prioritize a glossy-label mode? Warehouse managers are training pickers to double-scan, which slows throughput."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbScanner3" },
+      "External_Id__c": "fb-dsx-003",
+      "Product__c": "@ProdScanner",
+      "Customer_Name__c": "QuickPick Robotics",
+      "Channel__c": "Review",
+      "Rating__c": 4,
+      "Submitted_At__c": "2026-08-03T19:00:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Love the USB-C dock form factor. Please publish the HID keyboard wedge codes in the developer guide — our WMS team spent a day reverse-engineering prefix/suffix settings."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbPack1" },
+      "External_Id__c": "fb-ccs-001",
+      "Product__c": "@ProdPack",
+      "Customer_Name__c": "FreshMile Delivery",
+      "Channel__c": "Support",
+      "Rating__c": 2,
+      "Submitted_At__c": "2026-07-27T13:40:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Phase-change inserts arrived partially melted in July heat. Outer soft pack zippers also snag and tear after ~20 reuse cycles. We need a summer shipping SOP and a more durable zipper SKU for high-reuse routes."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbPack2" },
+      "External_Id__c": "fb-ccs-002",
+      "Product__c": "@ProdPack",
+      "Customer_Name__c": "Valley Organics",
+      "Channel__c": "Survey",
+      "Rating__c": 5,
+      "Submitted_At__c": "2026-08-01T10:15:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Kit kept meal kits under 5C for our 6-hour metro routes. Drivers want a clearer color coding for frozen vs chilled inserts so they do not mix packs at the hub."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbShelf1" },
+      "External_Id__c": "fb-fb-001",
+      "Product__c": "@ProdShelf",
+      "Customer_Name__c": "Harbor Spare Parts",
+      "Channel__c": "Review",
+      "Rating__c": 3,
+      "Submitted_At__c": "2026-07-31T15:55:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "FlexBay assembly is quick, but the load stickers understate dynamic load when using the rolling casters accessory. One bay swayed under cart traffic — warehouse manager wants an engineering note or reinforced cross-brace kit."
+    },
+    {
+      "attributes": { "type": "Customer_Feedback__c", "referenceId": "FbShelf2" },
+      "External_Id__c": "fb-fb-002",
+      "Product__c": "@ProdShelf",
+      "Customer_Name__c": "Inland Auto Parts",
+      "Channel__c": "Email",
+      "Rating__c": 4,
+      "Submitted_At__c": "2026-08-04T12:00:00.000Z",
+      "Processed__c": false,
+      "Feedback__c": "Great density for mixed SKUs. Missing bin-label templates in the box. Product owner should include printable 4x2 label sheets or a QR to the template pack."
+    }
+  ]
+}

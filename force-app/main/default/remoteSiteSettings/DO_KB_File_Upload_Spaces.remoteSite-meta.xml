@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
+    <disableProtocolSecurity>false</disableProtocolSecurity>
+    <isActive>true</isActive>
+    <url>https://gen-ai-data-source-file-upload-prod.nyc3.digitaloceanspaces.com</url>
+    <description>Presigned PUT host for DigitalOcean Knowledge Base file-upload data sources (DO-managed Spaces). Not covered by Named Credential because the callout URL is the full signed URL returned by the API.</description>
+</RemoteSiteSetting>

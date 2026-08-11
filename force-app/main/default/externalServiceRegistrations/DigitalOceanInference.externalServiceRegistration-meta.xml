@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Reduced from DigitalOcean-public.v2 — Serverless Inference chat completions for Document Q&amp;A answers.</description>
+    <label>DigitalOceanInference</label>
+    <namedCredential>DigitalOcean_Inference</namedCredential>
+    <operations>
+        <active>true</active>
+        <name>createChatCompletion</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{"openapi":"3.0.3","info":{"title":"DigitalOcean Serverless Inference (chat subset)","version":"1.0.0","description":"Reduced from DigitalOcean-public.v2 — Serverless Inference chat completions for Document Q&amp;A answers.\n\nSource: DigitalOcean-public.v2 (https://api-engineering.nyc3.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml)"},"servers":[{"url":"/"}],"paths":{"/v1/chat/completions":{"post":{"operationId":"createChatCompletion","summary":"Create a model response for the given chat conversation","description":"Creates a model response for the given chat conversation.","x-inference-base-url":"https://inference.do-ai.run","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON request body (simplified for Salesforce External Services)."}}}},"responses":{"200":{"description":"Successful chat completion. When stream is true, response is sent as Server-Sent Events (text/event-stream); otherwise a single JSON object (application/json) is returned.","content":{"application/json":{"schema":{"type":"object","additionalProperties":true,"description":"Opaque JSON response (simplified for Salesforce External Services)."}}}},"401":{"description":"Error"},"429":{"description":"Error"},"500":{"description":"Error"},"default":{"description":"Error"}},"x-digitalocean-operationId":"inference_create_chat_completion"}}}}</schema>
+    <schemaType>OpenApi</schemaType>
+    <schemaUploadFileExtension>json</schemaUploadFileExtension>
+    <schemaUploadFileName>digitaloceaninference</schemaUploadFileName>
+    <status>Complete</status>
+</ExternalServiceRegistration>
