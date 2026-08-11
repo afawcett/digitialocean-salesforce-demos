@@ -22,7 +22,7 @@
     <path d="M0,0 L10,5 L0,10 Z" fill="#159fd4"/>
   </marker>
   <style>
-    .zoneTitle{font:700 27px Arial,Helvetica,sans-serif;fill:#fff}
+    .zoneTitle{font:700 26px Arial,Helvetica,sans-serif;fill:#fff}
     .cardTitle{font:700 24px Arial,Helvetica,sans-serif;fill:#0e1f43}
     .cardBody{font:400 20px Arial,Helvetica,sans-serif;fill:#26395c}
     .label{font:700 18px Arial,Helvetica,sans-serif;fill:#315a9e}
@@ -33,150 +33,168 @@
 
 <rect width="1680" height="980" fill="url(#bg)"/>
 
+<!--
+  SF zone  30 → 1000 (w=970)
+  gutter 1000 → 1095
+  DO zone 1095 → 1650 (w=555)
+  DO cards 460px wide
+-->
+
 <!-- SALESFORCE ZONE -->
-<rect x="35" y="95" width="735" height="770" rx="30"
+<rect x="30" y="95" width="970" height="770" rx="30"
       fill="none" stroke="#4f82ff" stroke-width="2" stroke-dasharray="9 8"/>
 <g filter="url(#shadow)">
-  <rect x="210" y="116" width="385" height="54" rx="27" fill="url(#sfPill)"/>
+  <rect x="322" y="116" width="385" height="54" rx="27" fill="url(#sfPill)"/>
 </g>
-<text x="402" y="151" text-anchor="middle" class="zoneTitle">Salesforce</text>
+<text x="515" y="151" text-anchor="middle" class="zoneTitle">Salesforce</text>
 
-<!-- Customer_Feedback__c -->
+<!-- Customer_Feedback__c — generous right padding -->
 <g filter="url(#shadow)">
-  <path d="M98,230 H422 A18,18 0 0 1 440,248 V400 H80 V248 A18,18 0 0 1 98,230 Z" fill="#fff" stroke="#aac7ff"/>
+  <path d="M90,225 H590 A18,18 0 0 1 608,243 V395 H72 V243 A18,18 0 0 1 90,225 Z" fill="#fff" stroke="#aac7ff"/>
 </g>
-<line x1="80" y1="398" x2="440" y2="398" stroke="#2f73e0" stroke-width="4"/>
-<circle cx="145" cy="305" r="46" fill="#2f73e0"/>
-<path d="M121 286 H169 Q175 286 175 292 V313 Q175 319 169 319 H149 L136 330 L139 319 H121 Q115 319 115 313 V292 Q115 286 121 286 Z"
+<line x1="72" y1="393" x2="608" y2="393" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="140" cy="300" r="46" fill="#2f73e0"/>
+<path d="M116 281 H164 Q170 281 170 287 V308 Q170 314 164 314 H144 L131 325 L134 314 H116 Q110 314 110 308 V287 Q110 281 116 281 Z"
       fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-<circle cx="131" cy="302" r="3.5" fill="#fff"/>
-<circle cx="145" cy="302" r="3.5" fill="#fff"/>
-<circle cx="159" cy="302" r="3.5" fill="#fff"/>
-<text x="210" y="292" class="cardTitle">Customer_Feedback__c</text>
-<text x="210" y="326" class="cardBody">review comments</text>
+<circle cx="126" cy="297" r="3.5" fill="#fff"/>
+<circle cx="140" cy="297" r="3.5" fill="#fff"/>
+<circle cx="154" cy="297" r="3.5" fill="#fff"/>
+<text x="205" y="287" class="cardTitle">Customer_Feedback__c</text>
+<text x="205" y="321" class="cardBody">review comments</text>
 
 <!-- Named Credential -->
 <g filter="url(#shadow)">
-  <path d="M98,455 H422 A18,18 0 0 1 440,473 V625 H80 V473 A18,18 0 0 1 98,455 Z" fill="#fff" stroke="#aac7ff"/>
+  <path d="M90,450 H590 A18,18 0 0 1 608,468 V620 H72 V468 A18,18 0 0 1 90,450 Z" fill="#fff" stroke="#aac7ff"/>
 </g>
-<line x1="80" y1="623" x2="440" y2="623" stroke="#2f73e0" stroke-width="4"/>
-<circle cx="145" cy="530" r="46" fill="#2f73e0"/>
-<path d="M123 514 L145 502 L167 514 V533 Q167 549 145 560 Q123 549 123 533 Z"
+<line x1="72" y1="618" x2="608" y2="618" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="140" cy="525" r="46" fill="#2f73e0"/>
+<path d="M118 509 L140 497 L162 509 V528 Q162 544 140 555 Q118 544 118 528 Z"
       fill="none" stroke="#fff" stroke-width="4"/>
-<rect x="136" y="524" width="18" height="16" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
-<path d="M139 524 V519 Q145 511 151 519 V524" fill="none" stroke="#fff" stroke-width="3"/>
-<text x="210" y="518" class="cardTitle">Named Credential</text>
-<text x="210" y="552" class="cardBody">DigitalOcean_Inference</text>
+<rect x="131" y="519" width="18" height="16" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M134 519 V514 Q140 506 146 514 V519" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="205" y="513" class="cardTitle">Named Credential</text>
+<text x="205" y="547" class="cardBody">DigitalOcean_Inference</text>
 
-<!-- Apex -->
+<!-- Apex — room between icon and copy -->
 <g filter="url(#shadow)">
-  <path d="M488,300 H732 A18,18 0 0 1 750,318 V555 H470 V318 A18,18 0 0 1 488,300 Z" fill="#fff" stroke="#aac7ff"/>
+  <path d="M708,265 H962 A18,18 0 0 1 980,283 V580 H690 V283 A18,18 0 0 1 708,265 Z" fill="#fff" stroke="#aac7ff"/>
 </g>
-<line x1="470" y1="553" x2="750" y2="553" stroke="#2f73e0" stroke-width="4"/>
-<circle cx="535" cy="405" r="46" fill="#2f73e0"/>
-<path d="M513 394 L500 405 L513 416 M557 394 L570 405 L557 416 M550 381 L521 429"
+<line x1="690" y1="578" x2="980" y2="578" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="750" cy="405" r="46" fill="#2f73e0"/>
+<path d="M728 394 L715 405 L728 416 M772 394 L785 405 L772 416 M765 381 L736 429"
       fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="600" y="390" class="cardTitle">Apex</text>
-<text x="600" y="424" class="cardBody">DigitalOcean</text>
-<text x="600" y="452" class="cardBody">BatchService</text>
+<text x="830" y="387" class="cardTitle">Apex</text>
+<text x="830" y="421" class="cardBody">DigitalOcean</text>
+<text x="830" y="449" class="cardBody">BatchService</text>
 
 <!-- Product2 + Tasks -->
 <g filter="url(#shadow)">
-  <path d="M198,680 H572 A18,18 0 0 1 590,698 V820 H180 V698 A18,18 0 0 1 198,680 Z" fill="#fff" stroke="#aac7ff"/>
+  <path d="M210,680 H620 A18,18 0 0 1 638,698 V820 H192 V698 A18,18 0 0 1 210,680 Z" fill="#fff" stroke="#aac7ff"/>
 </g>
-<line x1="180" y1="818" x2="590" y2="818" stroke="#2f73e0" stroke-width="4"/>
-<circle cx="245" cy="745" r="40" fill="#2f73e0"/>
-<rect x="226" y="722" width="38" height="44" rx="3" fill="none" stroke="#fff" stroke-width="4"/>
-<line x1="234" y1="735" x2="256" y2="735" stroke="#fff" stroke-width="3"/>
-<line x1="234" y1="746" x2="256" y2="746" stroke="#fff" stroke-width="3"/>
-<path d="M236 762 L244 770 L258 752" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="310" y="738" class="cardTitle">Product2 + Tasks</text>
-<text x="310" y="772" class="cardBody">summary · themes · tasks</text>
+<line x1="192" y1="818" x2="638" y2="818" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="260" cy="745" r="40" fill="#2f73e0"/>
+<rect x="241" y="722" width="38" height="44" rx="3" fill="none" stroke="#fff" stroke-width="4"/>
+<line x1="249" y1="735" x2="271" y2="735" stroke="#fff" stroke-width="3"/>
+<line x1="249" y1="746" x2="271" y2="746" stroke="#fff" stroke-width="3"/>
+<path d="M251 762 L259 770 L273 752" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325" y="738" class="cardTitle">Product2 + Tasks</text>
+<text x="325" y="772" class="cardBody">summary · themes · tasks</text>
 
-<!-- SF internal connectors -->
-<path d="M440 305 H470" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
-<path d="M440 530 H455 Q470 530 470 480" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
-<path d="M610 555 V680 Q610 700 590 700 H590" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<!-- SF internal connectors — long visible segments -->
+<path d="M608 300 H690" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<path d="M608 525 H690" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<!-- Down past Product2 top, then into its right side -->
+<path d="M835 580 V745 H638" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
 
-<!-- DIGITALOCEAN ZONE -->
-<rect x="900" y="95" width="745" height="770" rx="30"
+<!-- DIGITALOCEAN ZONE (narrow) -->
+<rect x="1095" y="95" width="555" height="770" rx="30"
       fill="none" stroke="#4ea8ff" stroke-width="2" stroke-dasharray="9 8"/>
 <g filter="url(#shadow)">
-  <rect x="1005" y="116" width="535" height="54" rx="27" fill="url(#doPill)"/>
+  <rect x="1110" y="116" width="525" height="54" rx="27" fill="url(#doPill)"/>
 </g>
-<text x="1272" y="151" text-anchor="middle" class="zoneTitle">DigitalOcean Batch Inference</text>
+<text x="1372" y="151" text-anchor="middle" class="zoneTitle">DigitalOcean Batch Inference</text>
 
+<!-- DO cards 460px: 1145–1605, centered-ish in zone -->
 <!-- POST files -->
 <g filter="url(#shadow)">
-  <path d="M958,230 H1582 A18,18 0 0 1 1600,248 V370 H940 V248 A18,18 0 0 1 958,230 Z" fill="#fff" stroke="#9ccfff"/>
+  <path d="M1163,220 H1587 A18,18 0 0 1 1605,238 V345 H1145 V238 A18,18 0 0 1 1163,220 Z" fill="#fff" stroke="#9ccfff"/>
 </g>
-<line x1="940" y1="368" x2="1600" y2="368" stroke="#159fd4" stroke-width="4"/>
-<circle cx="1010" cy="290" r="42" fill="#159fd4"/>
-<path d="M993 268 H1019 L1032 281 V317 H993 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-<path d="M1019 268 V281 H1032" fill="none" stroke="#fff" stroke-width="4"/>
-<circle cx="1028" cy="312" r="12" fill="#fff"/>
-<path d="M1028 318 V306 M1023 312 L1028 306 L1033 312" fill="none" stroke="#159fd4" stroke-width="2.5" stroke-linecap="round"/>
-<text x="1075" y="280" class="cardTitle">POST /v1/batches/files</text>
-<text x="1075" y="314" class="cardBody">presigned upload URL</text>
+<line x1="1145" y1="343" x2="1605" y2="343" stroke="#159fd4" stroke-width="4"/>
+<circle cx="1200" cy="275" r="38" fill="#159fd4"/>
+<path d="M1185 255 H1207 L1218 266 V298 H1185 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M1207 255 V266 H1218" fill="none" stroke="#fff" stroke-width="3.5"/>
+<circle cx="1214" cy="293" r="10" fill="#fff"/>
+<path d="M1214 298 V288 M1210 293 L1214 288 L1218 293" fill="none" stroke="#159fd4" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1255" y="268" class="cardTitle">POST /v1/batches/files</text>
+<text x="1255" y="300" class="cardBody">presigned upload URL</text>
 
 <!-- PUT JSONL -->
 <g filter="url(#shadow)">
-  <path d="M958,410 H1582 A18,18 0 0 1 1600,428 V550 H940 V428 A18,18 0 0 1 958,410 Z" fill="#fff" stroke="#9ccfff"/>
+  <path d="M1163,410 H1587 A18,18 0 0 1 1605,428 V535 H1145 V428 A18,18 0 0 1 1163,410 Z" fill="#fff" stroke="#9ccfff"/>
 </g>
-<line x1="940" y1="548" x2="1600" y2="548" stroke="#159fd4" stroke-width="4"/>
-<circle cx="1010" cy="470" r="42" fill="#159fd4"/>
-<path d="M993 448 H1019 L1032 461 V497 H993 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-<path d="M1019 448 V461 H1032" fill="none" stroke="#fff" stroke-width="4"/>
-<text x="1010" y="480" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#fff">{ }</text>
-<text x="1075" y="460" class="cardTitle">PUT JSONL</text>
-<text x="1075" y="494" class="cardBody">one request per product</text>
+<line x1="1145" y1="533" x2="1605" y2="533" stroke="#159fd4" stroke-width="4"/>
+<circle cx="1200" cy="465" r="38" fill="#159fd4"/>
+<path d="M1185 445 H1207 L1218 456 V488 H1185 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M1207 445 V456 H1218" fill="none" stroke="#fff" stroke-width="3.5"/>
+<text x="1200" y="475" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#fff">{ }</text>
+<text x="1255" y="458" class="cardTitle">PUT JSONL</text>
+<text x="1255" y="490" class="cardBody">one request per product</text>
 
 <!-- POST batches -->
 <g filter="url(#shadow)">
-  <path d="M958,590 H1582 A18,18 0 0 1 1600,608 V730 H940 V608 A18,18 0 0 1 958,590 Z" fill="#fff" stroke="#b4d9ff"/>
+  <path d="M1163,600 H1587 A18,18 0 0 1 1605,618 V725 H1145 V618 A18,18 0 0 1 1163,600 Z" fill="#fff" stroke="#b4d9ff"/>
 </g>
-<line x1="940" y1="728" x2="1600" y2="728" stroke="#2f73e0" stroke-width="4"/>
-<circle cx="1010" cy="650" r="42" fill="#2f73e0"/>
-<circle cx="1010" cy="650" r="20" fill="none" stroke="#fff" stroke-width="4"/>
-<path d="M1005 640 L1018 650 L1005 660 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-<text x="1075" y="640" class="cardTitle">POST /v1/batches</text>
-<text x="1075" y="674" class="cardBody">completion_window 24h</text>
+<line x1="1145" y1="723" x2="1605" y2="723" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="1200" cy="655" r="38" fill="#2f73e0"/>
+<circle cx="1200" cy="655" r="18" fill="none" stroke="#fff" stroke-width="3.5"/>
+<path d="M1195 647 L1206 655 L1195 663 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="1255" y="648" class="cardTitle">POST /v1/batches</text>
+<text x="1255" y="680" class="cardBody">completion_window 24h</text>
 
 <!-- Job Queue -->
 <g filter="url(#shadow)">
-  <path d="M1088,770 H1452 A18,18 0 0 1 1470,788 V850 H1070 V788 A18,18 0 0 1 1088,770 Z" fill="#fff" stroke="#b4d9ff"/>
+  <path d="M1248,790 H1512 A18,18 0 0 1 1530,808 V850 H1230 V808 A18,18 0 0 1 1248,790 Z" fill="#fff" stroke="#b4d9ff"/>
 </g>
-<line x1="1070" y1="848" x2="1470" y2="848" stroke="#2f73e0" stroke-width="4"/>
-<circle cx="1125" cy="810" r="28" fill="#2f73e0"/>
-<rect x="1110" y="796" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="2.5"/>
-<rect x="1110" y="808" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="2.5"/>
-<rect x="1110" y="820" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="2.5"/>
-<line x1="1124" y1="800" x2="1142" y2="800" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-<line x1="1124" y1="812" x2="1142" y2="812" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-<line x1="1124" y1="824" x2="1142" y2="824" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-<text x="1175" y="818" class="cardTitle">Job Queue</text>
+<line x1="1230" y1="848" x2="1530" y2="848" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="1278" cy="820" r="26" fill="#2f73e0"/>
+<rect x="1264" y="807" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="2.5"/>
+<rect x="1264" y="818" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="2.5"/>
+<rect x="1264" y="829" width="7" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="2.5"/>
+<line x1="1277" y1="811" x2="1294" y2="811" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<line x1="1277" y1="822" x2="1294" y2="822" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<line x1="1277" y1="833" x2="1294" y2="833" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<text x="1320" y="828" class="cardTitle">Job Queue</text>
 
-<!-- DO internal flow -->
-<path d="M1270 368 V410" class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
-<path d="M1270 548 V590" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
-<path d="M1270 728 V770" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<!-- DO stack connectors (~65px) -->
+<path d="M1375 345 V410" class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
+<path d="M1375 535 V600" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<path d="M1375 725 V790" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
 
-<!-- Cross-system: submit -->
-<path d="M750 380 H820 Q850 380 850 290 Q850 245 900 245 H940"
+<!-- Cross-system -->
+<path d="M980 345 H1030 Q1060 345 1060 285 Q1060 250 1095 250 H1145"
       class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
-<rect x="760" y="210" width="220" height="38" rx="19" fill="#fff" stroke="#b3ddec"/>
-<text x="870" y="235" text-anchor="middle" class="labelCyan">1. build JSONL + submit</text>
 
-<!-- Cross-system: poll -->
-<path d="M750 470 H830 Q860 470 860 810 Q860 830 900 830 H1070"
+<path d="M980 500 H1040 V820 H1222"
       class="connector" stroke="#2f73e0" stroke-dasharray="9 8" marker-end="url(#arrowBlue)"/>
-<rect x="780" y="780" width="250" height="38" rx="19" fill="#fff" stroke="#b8ccf5"/>
-<text x="905" y="805" text-anchor="middle" class="label">2. poll + retrieve results</text>
 
-<!-- Results back -->
-<path d="M1070 810 H900 Q860 810 860 870 Q860 900 820 900 H385 Q360 900 360 820"
+<path d="M1375 850 V930 H415 Q390 930 390 828"
       class="connector" stroke="#159fd4" stroke-dasharray="9 8" marker-end="url(#arrowCyan)"/>
-<rect x="620" y="870" width="240" height="38" rx="19" fill="#fff" stroke="#b3ddec"/>
-<text x="740" y="895" text-anchor="middle" class="labelCyan">3. summary · themes · tasks</text>
+
+<!-- Label pills -->
+<g>
+  <rect x="950" y="182" width="230" height="38" rx="19" fill="#ffffff" stroke="#b3ddec" stroke-width="1.5"/>
+  <text x="1065" y="207" text-anchor="middle" class="labelCyan">1. build JSONL + submit</text>
+</g>
+
+<g>
+  <rect x="988" y="640" width="104" height="66" rx="16" fill="#ffffff" stroke="#b8ccf5" stroke-width="1.5"/>
+  <text x="1040" y="668" text-anchor="middle" class="label">2. poll +</text>
+  <text x="1040" y="690" text-anchor="middle" class="label">retrieve</text>
+</g>
+
+<g>
+  <rect x="720" y="888" width="270" height="38" rx="19" fill="#ffffff" stroke="#b3ddec" stroke-width="1.5"/>
+  <text x="855" y="913" text-anchor="middle" class="labelCyan">3. summary · themes · tasks</text>
+</g>
 
 </svg>
