@@ -1,0 +1,50 @@
+name: sf-kb-app-chat
+region: nyc
+services:
+  - name: web
+    image:
+      registry_type: DOCR
+      registry: andyinthecloud
+      repository: sf-kb-app-chat
+      tag: latest
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    routes:
+      - path: /
+    health_check:
+      http_path: /health
+    envs:
+      - key: CHAT_SHARED_SECRET
+        scope: RUN_TIME
+        type: SECRET
+      - key: DIGITALOCEAN_API_TOKEN
+        scope: RUN_TIME
+        type: SECRET
+      - key: DIGITALOCEAN_INFERENCE_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: SF_CLIENT_ID
+        scope: RUN_TIME
+        type: SECRET
+      - key: SF_PRIVATE_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: SF_LOGIN_URL
+        scope: RUN_TIME
+        value: https://test.salesforce.com
+      - key: SF_AUDIENCE
+        scope: RUN_TIME
+        value: https://test.salesforce.com
+      - key: SF_API_VERSION
+        scope: RUN_TIME
+        value: v67.0
+      - key: PUBLIC_BASE_URL
+        scope: RUN_TIME
+        value: https://REPLACE_AFTER_DEPLOY.ondigitalocean.app
+      - key: AGENT_MODEL
+        scope: RUN_TIME
+        value: mistral-3-14B
+      - key: APP_TAG
+        scope: RUN_TIME
+        value: sf-file-chat

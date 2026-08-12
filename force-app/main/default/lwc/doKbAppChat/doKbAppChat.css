@@ -1,0 +1,249 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  --do-kb-page-gutter: var(--slds-g-spacing-3, 0.75rem);
+  --do-kb-card-radius: var(--slds-g-radius-border-2, 0.75rem);
+  /* Transparent — let real LEX page chrome show under the card (painted
+     host backgrounds were resolving to white and looked like a stray strip). */
+  background: transparent;
+  margin-bottom: var(--do-kb-page-gutter);
+  /* Stay inside the LEX content pane so bottom gutter matches the top. */
+  height: calc(100vh - 14rem);
+  min-height: 24rem;
+}
+
+/*
+ * Own card shell (no lightning-card) so flex height + rounded corners both work.
+ */
+.card-shell {
+  min-height: 0;
+  border-radius: var(--do-kb-card-radius);
+  background: var(--slds-g-color-surface-1, #ffffff);
+  box-shadow: var(--slds-g-shadow-2, 0 2px 2px 0 rgba(0, 0, 0, 0.1));
+}
+
+.card-header {
+  gap: var(--slds-g-spacing-3, 0.75rem);
+  padding: var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-5, 1.25rem);
+  border-bottom: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-1, #e5e5e5);
+}
+
+.card-title-text {
+  font-size: var(--slds-g-font-scale-2, 1.125rem);
+  font-weight: var(--slds-g-font-weight-7, 700);
+  color: var(--slds-g-color-on-surface-3, #181818);
+  line-height: var(--slds-g-font-lineheight-base, 1.25);
+}
+
+.layout {
+  min-height: 0;
+  gap: var(--slds-g-spacing-5, 1.25rem);
+  box-sizing: border-box;
+  padding: var(--slds-g-spacing-5, 1.25rem);
+}
+
+.panel-chat {
+  min-height: 0;
+  gap: 0;
+}
+
+.chat-wrap {
+  min-height: 0;
+  gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.path-note {
+  font-size: var(--slds-g-font-scale-neg-1, 0.875rem);
+  color: var(--slds-g-color-on-surface-2, #475569);
+  line-height: var(--slds-g-font-lineheight-base, 1.5);
+  padding: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-4, 1rem);
+  border-radius: var(--slds-g-radius-border-2, 0.5rem);
+  background: var(--slds-g-color-accent-light-1, #f0f9ff);
+  border: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-info-container-1, #bae6fd);
+}
+
+.loading-block {
+  color: var(--slds-g-color-on-surface-2, #334155);
+  min-height: var(--slds-g-sizing-11, 4rem);
+}
+
+.panel-header {
+  margin-bottom: var(--slds-g-spacing-4, 1rem);
+}
+
+.panel-title {
+  font-size: var(--slds-g-font-scale-2, 1.125rem);
+  font-weight: var(--slds-g-font-weight-7, 700);
+  color: var(--slds-g-color-on-surface-3, #0b1f33);
+}
+
+.panel-sub {
+  margin: var(--slds-g-spacing-1, 0.25rem) 0 0;
+  font-size: var(--slds-g-font-scale-neg-1, 0.875rem);
+  color: var(--slds-g-color-on-surface-2, #475569);
+  line-height: var(--slds-g-font-lineheight-base, 1.5);
+}
+
+.empty-ready {
+  padding: var(--slds-g-spacing-4, 1rem);
+  border-radius: var(--slds-g-radius-border-2, 0.5rem);
+  background: var(--slds-g-color-surface-1, #f8fafc);
+  border: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-1, #e2e8f0);
+  color: var(--slds-g-color-on-surface-2, #475569);
+}
+
+.doc-list {
+  margin: 0 0 var(--slds-g-spacing-4, 1rem);
+  list-style: none;
+  gap: var(--slds-g-spacing-3, 0.75rem);
+  max-height: 30%;
+  overflow-y: auto;
+}
+
+.doc-row {
+  gap: var(--slds-g-spacing-4, 1rem);
+  padding: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-4, 1rem);
+  border-radius: var(--slds-g-radius-border-2, 0.5rem);
+  border: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-1, #e2e8f0);
+  background: var(--slds-g-color-surface-1, #fff);
+}
+
+.doc-ready {
+  border-color: var(--slds-g-color-success-base-90, #bbf7d0);
+  background: var(--slds-g-color-success-container-1, #f0fdf4);
+}
+
+.doc-selected {
+  border-color: var(--slds-g-color-brand-base-50, #0080ff);
+  box-shadow: 0 0 0 var(--slds-g-sizing-border-2, 2px)
+    var(--slds-g-color-brand-base-90, rgba(0, 128, 255, 0.15));
+  background: var(--slds-g-color-accent-light-1, #eff6ff);
+}
+
+.doc-title {
+  font-weight: var(--slds-g-font-weight-7, 700);
+  color: var(--slds-g-color-on-surface-3, #0f172a);
+  word-break: break-word;
+}
+
+.doc-meta {
+  gap: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-3, 0.75rem);
+  margin-top: var(--slds-g-spacing-1, 0.25rem);
+  font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+  color: var(--slds-g-color-on-surface-1, #64748b);
+}
+
+.badge {
+  padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+  border-radius: var(--slds-g-radius-border-1, 0.25rem);
+  font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+  font-weight: var(--slds-g-font-weight-7, 700);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-ready {
+  background: var(--slds-g-color-success-container-1, #dcfce7);
+  color: var(--slds-g-color-success-base-20, #166534);
+}
+
+.when {
+  color: var(--slds-g-color-on-surface-1, #64748b);
+}
+
+.chat-context {
+  font-size: var(--slds-g-font-scale-neg-1, 0.875rem);
+  color: var(--slds-g-color-on-surface-2, #334155);
+}
+
+.question-input {
+  --slds-c-textarea-sizing-min-height: 5rem;
+}
+
+.chat-hint {
+  margin: var(--slds-g-spacing-1, 0.25rem) 0 0;
+  font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+  color: var(--slds-g-color-on-surface-1, #64748b);
+}
+
+.status-line {
+  font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+  font-weight: var(--slds-g-font-weight-6, 600);
+  color: var(--slds-g-color-info-base-40, #0369a1);
+}
+
+.tool-list {
+  margin: 0 0 var(--slds-g-spacing-2, 0.5rem);
+  list-style: none;
+  gap: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.tool-item {
+  font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--slds-g-color-on-surface-2, #334155);
+  background: var(--slds-g-color-surface-container-2, #f1f5f9);
+  border-radius: var(--slds-g-radius-border-1, 0.25rem);
+  padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+  word-break: break-word;
+}
+
+.chat-log {
+  /* Takes remaining flex space under docs + composer; scrolls internally. */
+  min-height: 12rem;
+  overflow-y: auto;
+  gap: var(--slds-g-spacing-3, 0.75rem);
+  padding: var(--slds-g-spacing-4, 1rem);
+  border-radius: var(--slds-g-radius-border-2, 0.5rem);
+  border: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-1, #e2e8f0);
+  background: var(--slds-g-color-surface-1, #f8fafc);
+}
+
+.chat-empty {
+  color: var(--slds-g-color-on-surface-2, #475569);
+  font-size: var(--slds-g-font-scale-neg-1, 0.875rem);
+}
+
+.bubble {
+  border-radius: var(--slds-g-radius-border-2, 0.5rem);
+  padding: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-4, 1rem);
+  word-break: break-word;
+}
+
+.bubble-user {
+  background: var(--slds-g-color-accent-light-1, #e8f3ff);
+  border: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-brand-base-50, #0080ff);
+  margin-left: auto;
+  max-width: var(--slds-g-sizing-15, 36rem);
+  white-space: pre-wrap;
+}
+
+.bubble-assistant {
+  background: var(--slds-g-color-surface-1, #ffffff);
+  border: var(--slds-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-1, #cbd5e1);
+  margin-right: auto;
+  max-width: var(--slds-g-sizing-16, 40rem);
+}
+
+.bubble-role {
+  font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+  font-weight: var(--slds-g-font-weight-7, 700);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--slds-g-color-on-surface-1, #64748b);
+  margin-bottom: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.bubble-text {
+  font-size: var(--slds-g-font-scale-neg-1, 0.875rem);
+  line-height: var(--slds-g-font-lineheight-base, 1.5);
+  color: var(--slds-g-color-on-surface-3, #0f172a);
+}
