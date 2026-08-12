@@ -9,6 +9,9 @@ node_modules/
 functions/salesforce/jwt/server.key
 functions/salesforce/jwt/server.crt
 functions/packages/sfdemo/*/node_modules/
+applications/*/node_modules/
 .DS_Store
 .sf/
 .sfdx/
+data/*.pdf
+functions/packages/**/__deployer__.zip

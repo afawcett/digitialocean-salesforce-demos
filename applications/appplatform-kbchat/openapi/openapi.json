@@ -1,0 +1,238 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DigitalOcean App Platform KB Chat",
+    "version": "1.0.0",
+    "description": "App Platform KB agent chat for Salesforce Document Q&A. Apex uses listDocuments + createSession (X-Chat-Secret). Streaming chat is browser-direct with browserToken."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "System",
+      "description": "Health and diagnostics"
+    },
+    {
+      "name": "Salesforce",
+      "description": "Named Credential / External Services callouts"
+    },
+    {
+      "name": "Agent",
+      "description": "Browser SSE agent chat (not External Services)"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health check",
+        "tags": [
+          "System"
+        ],
+        "responses": {
+          "200": {
+            "description": "Service is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "agent": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/documents": {
+      "get": {
+        "operationId": "listDocuments",
+        "summary": "List ready documents",
+        "description": "Returns ready Knowledge Bases tagged for the Salesforce Document Q&A app. Auth via Named Credential custom header X-Chat-Secret.",
+        "tags": [
+          "Salesforce"
+        ],
+        "x-salesforce-external-service": true,
+        "responses": {
+          "200": {
+            "description": "Document list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "post": {
+        "operationId": "createSession",
+        "summary": "Create agent chat session",
+        "description": "Creates a short-lived App Platform agent session and returns a browserToken for SSE chat from the LWC. Auth via Named Credential custom header X-Chat-Secret. JWT subject for SOQL tools comes from inbound X-Salesforce-Username (Named Credential {!$User.Username}).",
+        "tags": [
+          "Salesforce"
+        ],
+        "x-salesforce-external-service": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSessionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session credentials for browser streaming",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateSessionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{sessionId}/chat": {
+      "post": {
+        "operationId": "chat",
+        "summary": "Stream an agent chat turn (browser SSE)",
+        "description": "Browser-direct SSE agent turn authenticated with the short-lived browserToken from createSession. Not imported into Salesforce External Services.",
+        "tags": [
+          "Agent"
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "text/event-stream of status, tool_*, token, done, and error events"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DocumentItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "knowledgeBaseName": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "createdAtLabel": {
+            "type": "string"
+          },
+          "statusKey": {
+            "type": "string"
+          },
+          "statusLabel": {
+            "type": "string"
+          },
+          "isReady": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DocumentsResponse": {
+        "type": "object",
+        "properties": {
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentItem"
+            }
+          }
+        }
+      },
+      "CreateSessionRequest": {
+        "type": "object",
+        "required": [
+          "knowledgeBaseUuid"
+        ],
+        "properties": {
+          "knowledgeBaseUuid": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateSessionResponse": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "browserToken": {
+            "type": "string"
+          },
+          "publicBaseUrl": {
+            "type": "string"
+          },
+          "knowledgeBaseUuid": {
+            "type": "string"
+          }
+        }
+      },
+      "ChatRequest": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

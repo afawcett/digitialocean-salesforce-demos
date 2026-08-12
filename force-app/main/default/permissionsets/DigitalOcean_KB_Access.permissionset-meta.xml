@@ -15,6 +15,10 @@
         <apexClass>DigitalOceanKbFileChatController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>DigitalOceanAppPlatformKbChatController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
         <externalCredentialPrincipal>DigitalOcean_Platform-DigitalOceanPlatform</externalCredentialPrincipal>
@@ -23,8 +27,16 @@
         <enabled>true</enabled>
         <externalCredentialPrincipal>DigitalOcean_Inference-DigitalOceanInference</externalCredentialPrincipal>
     </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>DigitalOcean_AppPlatform_KbChat-DigitalOceanAppPlatformKbChat</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
     <tabSettings>
         <tab>Do_KB_File_Chat</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Do_KB_App_Chat</tab>
         <visibility>Visible</visibility>
     </tabSettings>
 </PermissionSet>

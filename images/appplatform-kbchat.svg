@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="980" viewBox="0 0 1680 980">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1f3b68" flood-opacity="0.14"/>
+  </filter>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="100%" stop-color="#f6f9ff"/>
+  </linearGradient>
+  <linearGradient id="sfPill" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1f66d1"/>
+    <stop offset="100%" stop-color="#2f7cf6"/>
+  </linearGradient>
+  <linearGradient id="doPill" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#0096ff"/>
+    <stop offset="100%" stop-color="#1f66d1"/>
+  </linearGradient>
+  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#2f73e0"/>
+  </marker>
+  <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#159fd4"/>
+  </marker>
+  <style>
+    .zoneTitle{font:700 26px Arial,Helvetica,sans-serif;fill:#fff}
+    .cardTitle{font:700 24px Arial,Helvetica,sans-serif;fill:#0e1f43}
+    .cardBody{font:400 20px Arial,Helvetica,sans-serif;fill:#26395c}
+    .label{font:700 17px Arial,Helvetica,sans-serif;fill:#315a9e}
+    .labelCyan{font:700 17px Arial,Helvetica,sans-serif;fill:#1188b8}
+    .connector{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+
+<rect width="1680" height="980" fill="url(#bg)"/>
+
+<!-- SALESFORCE ZONE -->
+<rect x="35" y="95" width="790" height="770" rx="30"
+      fill="none" stroke="#4f82ff" stroke-width="2" stroke-dasharray="9 8"/>
+<g filter="url(#shadow)">
+  <rect x="237" y="116" width="385" height="54" rx="27" fill="url(#sfPill)"/>
+</g>
+<text x="430" y="151" text-anchor="middle" class="zoneTitle">Salesforce</text>
+
+<!-- LWC + Apex: matched card size (360×210) -->
+<!-- LWC -->
+<g filter="url(#shadow)">
+  <path d="M88,220 H412 A18,18 0 0 1 430,238 V430 H70 V238 A18,18 0 0 1 88,220 Z" fill="#fff" stroke="#aac7ff"/>
+</g>
+<line x1="70" y1="428" x2="430" y2="428" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="140" cy="305" r="46" fill="#2f73e0"/>
+<rect x="115" y="279" width="50" height="38" rx="4" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="127" cy="292" r="4" fill="#fff"/>
+<circle cx="140" cy="292" r="4" fill="#fff"/>
+<circle cx="153" cy="292" r="4" fill="#fff"/>
+<path d="M124 329 L136 341 L156 321" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="285" class="cardTitle">LWC</text>
+<text x="205" y="317" class="cardTitle">doKbAppChat</text>
+<text x="205" y="355" class="cardBody">picker + SSE UI</text>
+
+<!-- Apex + External Services -->
+<g filter="url(#shadow)">
+  <path d="M468,220 H792 A18,18 0 0 1 810,238 V430 H450 V238 A18,18 0 0 1 468,220 Z" fill="#fff" stroke="#aac7ff"/>
+</g>
+<line x1="450" y1="428" x2="810" y2="428" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="510" cy="305" r="42" fill="#2f73e0"/>
+<path d="M491 294 L479 305 L491 316 M529 294 L541 305 L529 316 M521 283 L499 327"
+      fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="285" class="cardTitle">Apex +</text>
+<text x="570" y="317" class="cardTitle">External Services</text>
+<text x="570" y="358" class="cardBody">list &#183; createSession</text>
+
+<!-- Salesforce API (JWT SOQL callback target) — centered under LWC + Apex -->
+<g filter="url(#shadow)">
+  <path d="M278,520 H602 A18,18 0 0 1 620,538 V710 H260 V538 A18,18 0 0 1 278,520 Z" fill="#fff" stroke="#aac7ff"/>
+</g>
+<line x1="260" y1="708" x2="620" y2="708" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="320" cy="595" r="42" fill="#2f73e0"/>
+<!-- cloud / API glyph -->
+<path d="M300 602 C290 602 286 592 292 586 C292 574 308 570 316 578 C322 568 340 570 342 584 C350 584 354 594 348 602 Z"
+      fill="none" stroke="#fff" stroke-width="3.5"/>
+<text x="380" y="580" class="cardTitle">Salesforce API</text>
+<text x="380" y="616" class="cardBody">REST &#183; SOQL</text>
+<text x="380" y="648" class="cardBody">org data access</text>
+
+<!-- SF internal connectors -->
+<path d="M430 320 H450" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+
+<!-- DIGITALOCEAN APP PLATFORM ZONE -->
+<rect x="900" y="95" width="745" height="770" rx="30"
+      fill="none" stroke="#4ea8ff" stroke-width="2" stroke-dasharray="9 8"/>
+<g filter="url(#shadow)">
+  <rect x="1000" y="116" width="545" height="54" rx="27" fill="url(#doPill)"/>
+</g>
+<text x="1272" y="151" text-anchor="middle" class="zoneTitle">DigitalOcean App Platform</text>
+
+<!-- App Platform service -->
+<g filter="url(#shadow)">
+  <path d="M1078,230 H1462 A18,18 0 0 1 1480,248 V420 H1060 V248 A18,18 0 0 1 1078,230 Z" fill="#fff" stroke="#9ccfff"/>
+</g>
+<line x1="1060" y1="418" x2="1480" y2="418" stroke="#159fd4" stroke-width="4"/>
+<circle cx="1135" cy="310" r="46" fill="#159fd4"/>
+<rect x="1113" y="288" width="44" height="14" rx="3" fill="none" stroke="#fff" stroke-width="3.5"/>
+<rect x="1118" y="302" width="34" height="14" rx="3" fill="none" stroke="#fff" stroke-width="3.5"/>
+<rect x="1123" y="316" width="24" height="14" rx="3" fill="none" stroke="#fff" stroke-width="3.5"/>
+<text x="1200" y="292" class="cardTitle">App Platform service</text>
+<text x="1200" y="328" class="cardBody">Express &#183; Agents SDK</text>
+<text x="1200" y="360" class="cardBody">list &#183; createSession</text>
+
+<!-- Knowledge Base (width tuned so title fits; right edge clears SOQL drop) -->
+<g filter="url(#shadow)">
+  <path d="M938,500 H1242 A18,18 0 0 1 1260,518 V700 H920 V518 A18,18 0 0 1 938,500 Z" fill="#fff" stroke="#b4d9ff"/>
+</g>
+<line x1="920" y1="698" x2="1260" y2="698" stroke="#2f73e0" stroke-width="4"/>
+<circle cx="985" cy="580" r="42" fill="#2f73e0"/>
+<rect x="968" y="560" width="24" height="32" rx="2" fill="none" stroke="#fff" stroke-width="3.5"/>
+<rect x="975" y="554" width="24" height="32" rx="2" fill="none" stroke="#fff" stroke-width="3.5"/>
+<rect x="982" y="566" width="24" height="32" rx="2" fill="none" stroke="#fff" stroke-width="3.5"/>
+<text x="1045" y="565" class="cardTitle">Knowledge Base</text>
+<text x="1045" y="601" class="cardBody">semantic retrieve</text>
+
+<!-- Serverless Inference -->
+<g filter="url(#shadow)">
+  <path d="M1310,500 H1602 A18,18 0 0 1 1620,518 V700 H1292 V518 A18,18 0 0 1 1310,500 Z" fill="#fff" stroke="#9ed4e7"/>
+</g>
+<line x1="1292" y1="698" x2="1620" y2="698" stroke="#159fd4" stroke-width="4"/>
+<circle cx="1350" cy="580" r="40" fill="#159fd4"/>
+<path d="M1333 572 Q1350 557 1367 572 L1367 583 Q1367 597 1354 601 L1343 610 L1346 601 Q1333 599 1333 586 Z"
+      fill="none" stroke="#fff" stroke-width="3.5"/>
+<circle cx="1344" cy="581" r="2.5" fill="#fff"/>
+<circle cx="1350" cy="581" r="2.5" fill="#fff"/>
+<circle cx="1356" cy="581" r="2.5" fill="#fff"/>
+<text x="1405" y="555" class="cardTitle">Serverless</text>
+<text x="1405" y="587" class="cardTitle">Inference</text>
+<text x="1405" y="625" class="cardBody">chat completions</text>
+
+<!-- SOQL Tool -->
+<g filter="url(#shadow)">
+  <path d="M1148,740 H1442 A16,16 0 0 1 1458,756 V840 H1132 V756 A16,16 0 0 1 1148,740 Z" fill="#fff" stroke="#9ed4e7"/>
+</g>
+<line x1="1132" y1="838" x2="1458" y2="838" stroke="#159fd4" stroke-width="4"/>
+<circle cx="1185" cy="788" r="28" fill="#159fd4"/>
+<path d="M1172 788 H1198 M1185 775 V801" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="1185" cy="788" r="10" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="1230" y="780" class="cardTitle">SOQL Tool</text>
+<text x="1230" y="810" class="cardBody">callback into the org</text>
+
+<!-- DO internal connectors (straight drops into card centers) -->
+<path d="M1095 418 V500" class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<path d="M1456 418 V500" class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
+<path d="M1276 418 V740" class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
+
+<!-- Cross-system connectors (drawn before pills so labels sit on top) -->
+<path d="M810 305 H1060"
+      class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<!-- App Platform ↔ LWC SSE chat (bidirectional stream) -->
+<path d="M1048 380 H1060"
+      class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
+<path d="M1060 380 H870 V750 H180 V430"
+      class="connector" stroke="#159fd4" marker-end="url(#arrowCyan)"/>
+<rect x="320" y="720" width="160" height="38" rx="19" fill="#fff" stroke="#b3ddec"/>
+<text x="400" y="745" text-anchor="middle" class="labelCyan">SSE chat</text>
+
+<!-- SOQL Tool → Salesforce API (left, then up into card right edge) -->
+<path d="M1132 790 H850 V615 H620"
+      class="connector" stroke="#2f73e0" marker-end="url(#arrowBlue)"/>
+<rect x="860" y="773" width="130" height="34" rx="17" fill="#fff" stroke="#b8ccf5"/>
+<text x="925" y="796" text-anchor="middle" class="label">SOQL</text>
+
+</svg>

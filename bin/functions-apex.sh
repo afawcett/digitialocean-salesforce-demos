@@ -63,10 +63,27 @@ sync_web_secret() {
   [[ -n "${secret}" ]] || die "DIGITALOCEAN_FUNCTIONS_WEB_SECRET missing — set it in .env"
 
   local sf_json sf_access_token sf_instance_url body_file resp_file http_code
-  sf_json="$(SF_TEMP_SHOW_SECRETS=true sf org display --target-org "${ORG}" --json)"
-  sf_access_token="$(jq -r '.result.accessToken // empty' <<<"$sf_json")"
-  sf_instance_url="$(jq -r '.result.instanceUrl // empty' <<<"$sf_json")"
-  [[ -n "${sf_access_token}" && -n "${sf_instance_url}" ]] || die "could not resolve Salesforce access token"
+  sf_instance_url="$(
+    sf_cli org list auth --json 2>/dev/null \
+      | jq -r --arg a "${ORG}" '
+          .result[]?
+          | select((.alias // "") == $a or (.username // "") == $a)
+          | .instanceUrl
+        ' \
+      | head -1
+  )"
+  sf_access_token="$(
+    sf_cli org auth show-access-token --target-org "${ORG}" --json 2>/dev/null \
+      | jq -r '.result.accessToken // empty' \
+      || true
+  )"
+  if [[ -z "${sf_access_token}" || -z "${sf_instance_url}" ]]; then
+    local sf_json
+    sf_json="$(SF_TEMP_SHOW_SECRETS=true sf_cli org display --target-org "${ORG}" --json 2>/dev/null || true)"
+    [[ -z "${sf_access_token}" ]] && sf_access_token="$(jq -r '.result.accessToken // empty' <<<"${sf_json:-{}}")"
+    [[ -z "${sf_instance_url}" ]] && sf_instance_url="$(jq -r '.result.instanceUrl // empty' <<<"${sf_json:-{}}")"
+  fi
+  [[ -n "${sf_access_token}" && -n "${sf_instance_url}" ]] || die "could not resolve Salesforce access token (try: sf org auth show-access-token -o ${ORG})"
 
   body_file="$(mktemp)"
   resp_file="$(mktemp)"

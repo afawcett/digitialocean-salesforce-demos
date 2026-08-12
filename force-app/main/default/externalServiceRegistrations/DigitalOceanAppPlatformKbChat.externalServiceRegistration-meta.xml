@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>DigitalOcean App Platform KB Chat (listDocuments, createSession).</description>
+    <label>DigitalOceanAppPlatformKbChat</label>
+    <namedCredential>DigitalOcean_AppPlatform_KbChat</namedCredential>
+    <operations>
+        <active>true</active>
+        <name>listDocuments</name>
+    </operations>
+    <operations>
+        <active>true</active>
+        <name>createSession</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{"openapi":"3.0.3","info":{"title":"DigitalOcean App Platform KB Chat","version":"1.0.0","description":"App Platform service: list documents and create agent sessions. Auth via Named Credential custom header X-Chat-Secret. Streaming chat is browser-direct (not in this schema)."},"servers":[{"url":"/"}],"tags":[{"name":"System","description":"Health and diagnostics"},{"name":"Salesforce","description":"Named Credential / External Services callouts"},{"name":"Agent","description":"Browser SSE agent chat (not External Services)"}],"paths":{"/v1/documents":{"get":{"operationId":"listDocuments","summary":"List ready documents","description":"Returns ready Knowledge Bases tagged for the Salesforce Document Q&amp;A app. Auth via Named Credential custom header X-Chat-Secret.","tags":["Salesforce"],"responses":{"200":{"description":"Document list","content":{"application/json":{"schema":{"$ref":"#/components/schemas/DocumentsResponse"}}}}}}},"/v1/sessions":{"post":{"operationId":"createSession","summary":"Create agent chat session","description":"Creates a short-lived App Platform agent session and returns a browserToken for SSE chat from the LWC. Auth via Named Credential custom header X-Chat-Secret. JWT subject for SOQL tools comes from inbound X-Salesforce-Username (Named Credential {!$User.Username}).","tags":["Salesforce"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateSessionRequest"}}}},"responses":{"200":{"description":"Session credentials for browser streaming","content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateSessionResponse"}}}}}}}},"components":{"schemas":{"DocumentsResponse":{"type":"object","properties":{"documents":{"type":"array","items":{"$ref":"#/components/schemas/DocumentItem"}}}},"CreateSessionRequest":{"type":"object","required":["knowledgeBaseUuid"],"properties":{"knowledgeBaseUuid":{"type":"string"}}},"CreateSessionResponse":{"type":"object","properties":{"sessionId":{"type":"string"},"browserToken":{"type":"string"},"publicBaseUrl":{"type":"string"},"knowledgeBaseUuid":{"type":"string"}}},"DocumentItem":{"type":"object","properties":{"id":{"type":"string"},"title":{"type":"string"},"knowledgeBaseName":{"type":"string"},"createdAt":{"type":"string"},"createdAtLabel":{"type":"string"},"statusKey":{"type":"string"},"statusLabel":{"type":"string"},"isReady":{"type":"boolean"}}}}}}</schema>
+    <schemaType>OpenApi</schemaType>
+    <schemaUploadFileExtension>json</schemaUploadFileExtension>
+    <schemaUploadFileName>openapi</schemaUploadFileName>
+    <status>Complete</status>
+</ExternalServiceRegistration>
