@@ -1,0 +1,26 @@
+{
+  "name": "appplatform-kbchat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DigitalOcean App Platform KB chat service for Salesforce Document Q&A",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "generate-openapi": "node scripts/generate-openapi.mjs",
+    "generate-external-service": "npm run generate-openapi && node scripts/generate-external-service.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@openai/agents": "^0.15.0",
+    "express": "^4.21.2",
+    "openai": "^7.4.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "swagger-jsdoc": "^6.3.0"
+  }
+}

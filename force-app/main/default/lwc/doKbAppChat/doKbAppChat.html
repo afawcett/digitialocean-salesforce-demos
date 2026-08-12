@@ -1,0 +1,150 @@
+<template>
+  <div class="card-shell slds-grid slds-grid_vertical slds-col slds-scrollable_none">
+    <header class="card-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-shrink-none">
+      <div class="card-title slds-media slds-media_center slds-no-space">
+        <div class="slds-media__figure">
+          <lightning-icon
+            icon-name="utility:integration"
+            size="small"
+            alternative-text="Ask via App Platform"
+          ></lightning-icon>
+        </div>
+        <div class="slds-media__body">
+          <h1 class="card-title-text slds-m-around_none">Ask via App Platform</h1>
+        </div>
+      </div>
+      <lightning-button
+        label="Refresh"
+        title="Reload documents from App Platform"
+        onclick={handleManualRefresh}
+        disabled={loading}
+      ></lightning-button>
+    </header>
+
+    <div class="layout slds-grid slds-grid_vertical slds-col slds-no-space">
+      <p class="path-note slds-m-around_none slds-shrink-none">
+        Streaming agent on DigitalOcean App Platform: searches the selected document, can run
+        read-only SOQL against this org, and streams the answer back to this LWC.
+      </p>
+
+      <template if:true={loading}>
+        <div class="loading-block slds-media slds-media_center slds-grow">
+          <div class="slds-media__figure">
+            <lightning-spinner alternative-text="Loading documents" size="small"></lightning-spinner>
+          </div>
+          <div class="slds-media__body">
+            <p class="slds-m-around_none">Loading your documents…</p>
+          </div>
+        </div>
+      </template>
+
+      <template if:true={loadError}>
+        <div class="slds-notify slds-notify_alert slds-alert_error slds-shrink-none" role="alert">
+          <h2>{loadError}</h2>
+        </div>
+        <lightning-button class="slds-m-top_small" label="Try again" onclick={handleManualRefresh}></lightning-button>
+      </template>
+
+      <template if:false={loading}>
+        <template if:false={loadError}>
+          <section class="panel panel-chat slds-grid slds-grid_vertical slds-col">
+            <header class="panel-header slds-shrink-none">
+              <h2 class="panel-title slds-m-around_none">Ask questions</h2>
+              <p class="panel-sub">
+                Choose a ready document, then ask questions grounded in that file.
+                Upload new files from the original Ask Documents tab.
+              </p>
+            </header>
+
+            <template if:false={hasReadyDocuments}>
+              <div class="empty-ready slds-shrink-none">
+                <p class="slds-m-around_none">
+                  No ready documents yet. Use the Ask Documents tab to upload and prepare a file,
+                  then refresh here.
+                </p>
+              </div>
+            </template>
+
+            <template if:true={hasReadyDocuments}>
+              <ul class="doc-list slds-grid slds-grid_vertical slds-p-around_none slds-shrink-none">
+                <template for:each={readyDocuments} for:item="doc">
+                  <li key={doc.id} class={doc.rowClass}>
+                    <div class="doc-main slds-media__body slds-no-space">
+                      <div class="doc-title">{doc.title}</div>
+                      <div class="doc-meta slds-grid slds-wrap slds-grid_vertical-align-center">
+                        <span class="badge badge-ready slds-media slds-media_center">{doc.statusLabel}</span>
+                        <span class="when">Uploaded {doc.createdAtLabel}</span>
+                      </div>
+                    </div>
+                    <lightning-button
+                      data-id={doc.id}
+                      variant={doc.buttonVariant}
+                      label={doc.buttonLabel}
+                      onclick={handleSelectDocument}
+                    ></lightning-button>
+                  </li>
+                </template>
+              </ul>
+
+              <div class="chat-wrap slds-grid slds-grid_vertical slds-col">
+                <p class="chat-context slds-m-around_none slds-shrink-none">
+                  Asking about: <strong>{selectedDocumentLabel}</strong>
+                </p>
+                <div class="chat-log slds-grid slds-grid_vertical slds-col slds-scrollable_y">
+                  <template for:each={messages} for:item="msg">
+                    <div key={msg.id} class={msg.cssClass}>
+                      <div class="bubble-role">{msg.role}</div>
+                      <template if:true={msg.tools}>
+                        <ul class="tool-list slds-grid slds-grid_vertical slds-p-around_none">
+                          <template for:each={msg.tools} for:item="tool">
+                            <li key={tool.id} class="tool-item">{tool.label}</li>
+                          </template>
+                        </ul>
+                      </template>
+                      <template if:true={msg.richHtml}>
+                        <lightning-formatted-rich-text
+                          class="bubble-text bubble-rich slds-show"
+                          value={msg.richHtml}
+                        ></lightning-formatted-rich-text>
+                      </template>
+                      <template if:false={msg.richHtml}>
+                        <div class="bubble-text">{msg.text}</div>
+                      </template>
+                    </div>
+                  </template>
+                  <template if:false={hasMessages}>
+                    <p class="chat-empty slds-m-around_none">
+                      Ask about an object in the document — the agent can look it up and query live records.
+                    </p>
+                  </template>
+                </div>
+                <template if:true={statusLine}>
+                  <p class="status-line slds-m-around_none slds-shrink-none" aria-live="polite">{statusLine}</p>
+                </template>
+                <lightning-textarea
+                  class="question-input slds-shrink-none"
+                  label="Your question"
+                  value={question}
+                  onchange={handleQuestionChange}
+                  disabled={asking}
+                  placeholder="e.g. What fields does Account have, and show 3 Accounts from this org?"
+                ></lightning-textarea>
+                <p class="chat-hint slds-shrink-none">
+                  The agent may call search_document and run_soql. SOQL is SELECT-only via JWT back into Salesforce.
+                </p>
+                <div class="slds-m-top_small slds-shrink-none">
+                  <lightning-button
+                    variant="brand"
+                    label="Ask"
+                    onclick={handleAsk}
+                    disabled={askDisabled}
+                  ></lightning-button>
+                </div>
+              </div>
+            </template>
+          </section>
+        </template>
+      </template>
+    </div>
+  </div>
+</template>

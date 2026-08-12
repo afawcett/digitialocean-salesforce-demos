@@ -13,5 +13,6 @@
     <label>Document Q&amp;A</label>
     <navType>Standard</navType>
     <tabs>Do_KB_File_Chat</tabs>
+    <tabs>Do_KB_App_Chat</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

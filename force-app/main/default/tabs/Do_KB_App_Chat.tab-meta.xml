@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Ask questions about ready documents via DigitalOcean App Platform.</description>
+    <label>Ask via App Platform</label>
+    <lwcComponent>doKbAppChat</lwcComponent>
+    <motif>Custom53: Pedestal</motif>
+</CustomTab>

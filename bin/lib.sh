@@ -43,8 +43,46 @@ export_dotenv() {
   done < "${ENV_FILE}"
 }
 
+# Run sf without sample .env SF_* leaking into the CLI.
+# .env uses SF_API_VERSION=v67.0 (DO/JWT runtime); the CLI rejects the leading "v".
+# Other SF_* keys can also change CLI auth behavior after Salesforce secret-output changes.
+sf_cli() {
+  env -u SF_API_VERSION -u SF_CLIENT_ID -u SF_PRIVATE_KEY -u SF_USERNAME \
+    -u SF_LOGIN_URL -u SF_AUDIENCE -u SF_ORG_ID \
+    sf "$@"
+}
+
 sf_org() {
-  sf "$@" --target-org "${ORG}"
+  sf_cli "$@" --target-org "${ORG}"
+}
+
+# Local auth cache (no live callout). Prefer this over `org display` for username.
+resolve_sf_username() {
+  need jq
+  local alias_or_user="${1:-${ORG}}"
+  local user
+  user="$(
+    sf_cli org list auth --json 2>/dev/null \
+      | jq -r --arg a "$alias_or_user" '
+          .result[]?
+          | select((.alias // "") == $a or (.username // "") == $a)
+          | .username
+        ' \
+      | head -1
+  )"
+  if [[ -z "${user}" ]]; then
+    user="$(
+      sf_cli org list --json 2>/dev/null \
+        | jq -r --arg a "$alias_or_user" '
+            (.result.scratchOrgs // []) + (.result.nonScratchOrgs // [])
+            | .[]?
+            | select((.alias // "") == $a or (.username // "") == $a)
+            | .username // .signupUsername // empty
+          ' \
+        | head -1
+    )"
+  fi
+  printf '%s' "${user}"
 }
 
 resolve_do_token() {
@@ -84,10 +122,28 @@ upsert_ec_token() {
   need sf
 
   local sf_json sf_access_token sf_instance_url body_file resp_file http_code api_root
-  sf_json="$(SF_TEMP_SHOW_SECRETS=true sf org display --target-org "${ORG}" --json)"
-  sf_access_token="$(jq -r '.result.accessToken // empty' <<<"$sf_json")"
-  sf_instance_url="$(jq -r '.result.instanceUrl // empty' <<<"$sf_json")"
-  [[ -n "${sf_access_token}" && -n "${sf_instance_url}" ]] || die "could not resolve Salesforce access token"
+  # Prefer auth list / show-access-token (org display may omit secrets).
+  sf_instance_url="$(
+    sf_cli org list auth --json 2>/dev/null \
+      | jq -r --arg a "${ORG}" '
+          .result[]?
+          | select((.alias // "") == $a or (.username // "") == $a)
+          | .instanceUrl
+        ' \
+      | head -1
+  )"
+  sf_access_token="$(
+    sf_cli org auth show-access-token --target-org "${ORG}" --json 2>/dev/null \
+      | jq -r '.result.accessToken // empty' \
+      || true
+  )"
+  # Fallback for older CLI shapes
+  if [[ -z "${sf_access_token}" || -z "${sf_instance_url}" ]]; then
+    sf_json="$(SF_TEMP_SHOW_SECRETS=true sf_cli org display --target-org "${ORG}" --json 2>/dev/null || true)"
+    [[ -z "${sf_access_token}" ]] && sf_access_token="$(jq -r '.result.accessToken // empty' <<<"${sf_json:-{}}")"
+    [[ -z "${sf_instance_url}" ]] && sf_instance_url="$(jq -r '.result.instanceUrl // empty' <<<"${sf_json:-{}}")"
+  fi
+  [[ -n "${sf_access_token}" && -n "${sf_instance_url}" ]] || die "could not resolve Salesforce access token (try: sf org auth show-access-token -o ${ORG})"
 
   body_file="$(mktemp)"
   resp_file="$(mktemp)"
