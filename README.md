@@ -2,7 +2,7 @@
 
 > Choice fuels innovation—but it can also tip into analysis paralysis. On Salesforce, the native and often default AI path is Einstein and assocaited tools such as Prompt Builder and Agent Builder. That works well for many teams, yet cost, usage patterns, the weight of an Einstein dependency or broader strategic preferences can push app developers elsewhere—especially when you want close access and control over the models, data, and processing yourself. So: **as a Salesforce developer, can you choose an alternative AI stack without going bare-metal and managing your own AI infrastructure?**
 >
-> — Excerpt from the blog post [*Exploring DigitalOcean as a Managed AI Path for Salesforce*](https://TODO.replace.me/blog-url)
+> — Excerpt from the blog post [*Exploring DigitalOcean as a Managed AI Path for Salesforce*](https://andyinthecloud.com/2026/08/11/exploring-digitalocean-as-a-managed-ai-path-for-salesforce/)
 
 ## Table of Contents
 
